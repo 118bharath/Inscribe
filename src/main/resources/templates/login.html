@@ -1,129 +1,179 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Login</title>
+    <title>Login · ExcelR Blog</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
     <style>
         body {
-            font-family: Arial, sans-serif;
             margin: 0;
-            background-color: #f9f9f9;
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #242424;
         }
 
-        /* NAVIGATION */
+        /* Navbar */
         nav {
-            background-color: #007bff;
-            color: white;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e6e6e6;
+            padding: 18px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 30px;
         }
 
         nav .logo {
-            font-size: 24px;
-            font-weight: bold;
+            font-size: 22px;
+            font-weight: 600;
+            color: #000;
         }
 
-        nav .search input[type="text"] {
-            padding: 6px 10px;
-            border: none;
-            border-radius: 4px;
-            outline: none;
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
         }
 
-        h2 {
-            color: #333;
-            margin-top: 40px;
+        /* Page Wrapper */
+        .page-wrapper {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Login Card */
+        .login-container {
+            width: 420px;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #e6e6e6;
+            background-color: #ffffff;
+        }
+
+        .login-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 10px;
             text-align: center;
         }
 
-        form {
-            background-color: #ffffff;
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            width: 400px;
-            margin: 30px auto;
+        .login-subtitle {
+            font-size: 15px;
+            color: #777;
+            text-align: center;
+            margin-bottom: 30px;
         }
 
         label {
             display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-            margin-top: 15px;
+            margin-top: 20px;
+            font-weight: 500;
+            font-size: 14px;
         }
 
-        input[type="email"],
-        input[type="password"] {
+        input {
             width: 100%;
-            padding: 8px;
-            margin-bottom: 10px;
-            box-sizing: border-box;
+            padding: 10px 12px;
+            margin-top: 6px;
+            font-size: 15px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #000;
         }
 
         button {
-            background-color: #007bff;
-            color: white;
-            border: none;
-            padding: 10px 16px;
-            font-size: 16px;
-            cursor: pointer;
-            border-radius: 4px;
+            margin-top: 30px;
             width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
         }
 
         button:hover {
-            background-color: #0056b3;
+            background-color: #222;
+        }
+
+        .error {
+            color: #d9534f;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 15px;
         }
 
         .link {
+            margin-top: 25px;
             text-align: center;
-            margin-top: 20px;
+            font-size: 14px;
         }
 
         .link a {
-            color: #007bff;
+            color: #000;
+            font-weight: 500;
             text-decoration: none;
         }
 
         .link a:hover {
             text-decoration: underline;
         }
-
-        .error {
-            color: red;
-            text-align: center;
-            margin-top: 10px;
-        }
     </style>
 </head>
+
 <body>
 
-   
-    <!-- Login Form -->
-    <h2>Login</h2>
-
-    <form th:action="@{/login}" method="post">
-        <label for="email">Email:</label>
-        <input type="email" name="email" id="email" required />
-
-        <label for="pwd">Password:</label>
-        <input type="password" name="pwd" id="pwd" required />
-
-        <div style="text-align: center;">
-            <button type="submit">Login</button>
-        </div>
-    </form>
-
-    <!-- Error message -->
-    <p class="error" th:if="${error}" th:text="${error}"></p>
-
-    <!-- Register link -->
-    <div class="link">
-        <p>Don't have an account? <a th:href="@{/register}">Register here</a></p>
+<!-- Navbar -->
+<nav>
+    <div class="logo">ExcelR</div>
+    <div>
+        <a th:href="@{/dashboard}">Home</a>
+        <a th:href="@{/register}">Register</a>
     </div>
+</nav>
+
+<!-- Login Section -->
+<div class="page-wrapper">
+    <div class="login-container">
+
+        <h2 class="login-title">Welcome back</h2>
+        <p class="login-subtitle">
+            Sign in to continue reading and writing on ExcelR Blog
+        </p>
+
+        <form th:action="@{/login}" method="post">
+
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" required />
+
+            <label for="pwd">Password</label>
+            <input type="password" id="pwd" name="pwd" required />
+
+            <button type="submit">Sign in</button>
+
+        </form>
+
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+
+        <div class="link">
+            Don’t have an account?
+            <a th:href="@{/register}">Create one</a>
+        </div>
+
+    </div>
+</div>
 
 </body>
 </html>
-

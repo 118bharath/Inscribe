@@ -2,147 +2,233 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="${post.title}">ExcelR Blog App</title>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <title th:text="${post.title} + ' · ExcelR Blog'">ExcelR Blog</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
     <style>
         body {
-            background-color: #f8f9fa;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #242424;
         }
-        .navbar {
-            background-color: #111;
+
+        /* Navbar */
+        nav {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e6e6e6;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .navbar a, .navbar-brand {
-            color: white !important;
+
+        nav .logo {
+            font-size: 22px;
+            font-weight: 600;
+            color: #000;
         }
-        .search-box {
-            background-color: white;
-            padding: 15px;
-            border-radius: 5px;
-            box-shadow: 0 0 3px rgba(0,0,0,0.1);
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
         }
-        .footer {
-            background-color: #111;
-            color: white;
-            padding: 15px 0;
-            text-align: center;
-            margin-top: 30px;
+
+        /* Page Layout */
+        .page-wrapper {
+            max-width: 760px;
+            margin: 50px auto;
+            padding: 0 20px;
         }
-        .footer a {
-            color: #00f;
+
+        /* Post Header */
+        .post-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 600;
+            margin-bottom: 15px;
         }
+
+        .post-meta {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        /* Post Content */
+        .post-content {
+            font-size: 18px;
+            line-height: 1.75;
+            color: #333;
+        }
+
+        .post-content p {
+            margin-bottom: 22px;
+        }
+
+        /* Divider */
+        .divider {
+            margin: 60px 0 40px;
+            border-top: 1px solid #e6e6e6;
+        }
+
+        /* Comments */
+        .comments-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
         .comment {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .comment-author {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .comment-content {
+            font-size: 15px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* Comment Form */
+        .comment-form {
+            margin-top: 40px;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #e6e6e6;
+        }
+
+        .comment-form h4 {
+            font-size: 18px;
             margin-bottom: 20px;
         }
-        .comment strong {
-            color: #007bff;
-        }
-        form {
-            margin-top: 30px;
-            background-color: #fdfdfd;
-            padding: 20px;
-            border-radius: 6px;
-            box-shadow: 0 0 5px rgba(0,0,0,0.05);
-        }
+
         label {
             display: block;
+            font-size: 14px;
+            font-weight: 500;
             margin-top: 15px;
-            font-weight: bold;
         }
+
         input, textarea {
             width: 100%;
-            padding: 8px;
-            margin-top: 5px;
-            box-sizing: border-box;
+            padding: 10px 12px;
+            margin-top: 6px;
+            font-size: 15px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            outline: none;
         }
+
         textarea {
-            height: 100px;
+            min-height: 120px;
             resize: vertical;
         }
-        button {
-            margin-top: 20px;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            padding: 10px 16px;
-            font-size: 16px;
-            cursor: pointer;
-            border-radius: 4px;
+
+        input:focus, textarea:focus {
+            border-color: #000;
         }
+
+        button {
+            margin-top: 25px;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            padding: 12px 26px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
         button:hover {
-            background-color: #0056b3;
+            background-color: #222;
+        }
+
+        .note {
+            font-size: 14px;
+            color: #777;
+            margin-top: 30px;
         }
     </style>
 </head>
+
 <body>
 
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg">
-    <div class="container">
-        <a class="navbar-brand" href="#">ExcelR Blog App</a>
-        <div class="navbar-nav">
-            <a class="nav-link" th:href="@{/dashboard}">Home</a>
-            <a class="nav-link" th:href="@{/register}">Register</a>
-            <a class="nav-link" th:href="@{/login}">Login</a>
-        </div>
+<nav>
+    <div class="logo">ExcelR</div>
+    <div>
+        <a th:href="@{/dashboard}">Home</a>
+        <a th:href="@{/login}">Login</a>
+        <a th:href="@{/register}">Register</a>
     </div>
 </nav>
 
-<!-- Main Content -->
-<div class="container mt-4">
-    <div class="row">
-        <!-- Left: Post + Comments -->
-        <div class="col-md-9">
-            <h1 th:text="${post.title}">Post Title</h1>
-            <p th:text="${post.content}">Post Content</p>
+<!-- Post Page -->
+<div class="page-wrapper">
 
-            <hr>
-            <h3>Comments</h3>
-            <div th:each="comment : ${comments}" class="comment">
-                <strong th:text="${comment.name}">User</strong> says:
-                <p th:text="${comment.content}">Comment Content</p>
-            </div>
+    <!-- Post -->
+    <h1 class="post-title" th:text="${post.title}">Post title</h1>
 
-            <!-- Add Comment Form -->
-            <div th:if="${user != null and user.id != post.user.id}">
-                <h4>Add a Comment</h4>
-                <form th:action="@{/comment/{postId}(postId=${post.id})}" th:object="${commentObj}" method="post">
-                    <label>Name:</label>
-                    <input type="text" th:field="*{name}" required />
+    <div class="post-meta">
+        Published on
+        <span th:text="${#temporals.format(post.createdOn, 'dd MMM yyyy')}"></span>
+    </div>
 
-                    <label>Email:</label>
-                    <input type="email" th:field="*{email}" required />
+    <div class="post-content" th:utext="${post.content}">
+        Post content
+    </div>
 
-                    <label>Comment:</label>
-                    <textarea th:field="*{content}" required></textarea>
+    <div class="divider"></div>
 
-                    <button type="submit">Submit</button>
-                </form>
-            </div>
+    <!-- Comments -->
+    <h3 class="comments-title">Responses</h3>
 
-            <!-- Author can't comment -->
-            <div th:if="${user != null and user.id == post.user.id}">
-                <p>You cannot comment on your own post.</p>
-            </div>
-        </div>
-
-        <!-- Right: Search Box -->
-        <div class="col-md-3">
-            <div class="search-box">
-                <h5>Blog Search</h5>
-                <form th:action="@{/search}" method="get">
-                    <input type="text" name="query" class="form-control mb-2" placeholder="Search blogs..." th:value="${query}">
-                    <button type="submit" class="btn btn-primary btn-block">Search</button>
-                </form>
-            </div>
+    <div th:each="comment : ${comments}" class="comment">
+        <div class="comment-author" th:text="${comment.name}">User</div>
+        <div class="comment-content" th:text="${comment.content}">
+            Comment content
         </div>
     </div>
-</div>
 
-<!-- Footer -->
-<div class="footer">
-    <div class="container">
-        Copyright © 2023 <a href="#">ExcelR</a>. All rights reserved.
+    <!-- Add Comment -->
+    <div th:if="${user != null and user.id != post.user.id}" class="comment-form">
+        <h4>Add a response</h4>
+
+        <form th:action="@{/comment/{postId}(postId=${post.id})}"
+              th:object="${commentObj}"
+              method="post">
+
+            <label>Your name</label>
+            <input type="text" th:field="*{name}" required />
+
+            <label>Email address</label>
+            <input type="email" th:field="*{email}" required />
+
+            <label>Your response</label>
+            <textarea th:field="*{content}" required></textarea>
+
+            <button type="submit">Publish response</button>
+        </form>
     </div>
+
+    <!-- Author Notice -->
+    <div th:if="${user != null and user.id == post.user.id}" class="note">
+        You cannot comment on your own post.
+    </div>
+
 </div>
 
 </body>
