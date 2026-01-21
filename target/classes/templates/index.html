@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscribe Blog App</title>
+
+    <!-- Bootstrap -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            color: #242424;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e6e6e6;
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            color: #000 !important;
+        }
+
+        .nav-link {
+            color: #555 !important;
+            font-weight: 500;
+            margin-left: 15px;
+        }
+
+        /* Content Width */
+        .content-wrapper {
+            max-width: 760px;
+            margin: auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 90px 0 70px;
+            border-bottom: 1px solid #e6e6e6;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .hero-subtext {
+            font-size: 16px;
+            color: #777;
+            max-width: 650px;
+        }
+
+        /* Blog Post */
+        .post {
+            padding: 35px 0;
+            border-bottom: 1px solid #e6e6e6;
+        }
+
+        .post-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: #000;
+            text-decoration: none;
+        }
+
+        .post-title:hover {
+            text-decoration: underline;
+        }
+
+        .post-date {
+            font-size: 13px;
+            color: #757575;
+            margin: 8px 0 12px;
+        }
+
+        .post-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        /* Search */
+        .search-box {
+            margin: 50px 0;
+        }
+
+        .search-box input {
+            border-radius: 25px;
+            padding: 12px 18px;
+            font-size: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            padding: 35px 0;
+            border-top: 1px solid #e6e6e6;
+        }
+
+        .footer a {
+            color: #000;
+            font-weight: 500;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">Inscribe</a>
+        <div class="navbar-nav ml-auto">
+            <a class="nav-link" th:href="@{/dashboard}">Home</a>
+            <a class="nav-link" th:href="@{/register}">Register</a>
+            <a class="nav-link" th:href="@{/login}">Login</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="hero">
+    <div class="container content-wrapper">
+        <h1 class="hero-title">Inscribe Blog App</h1>
+
+        <p class="hero-description">
+            A clean, content-focused blogging platform.
+        </p>
+
+        <p class="hero-subtext">
+            Built using <strong>Spring Boot</strong>, <strong>Thymeleaf</strong>, and 
+            <strong>Bootstrap</strong>, this project emphasizes backend-driven rendering,
+            SEO-friendly pages, and a distraction-free reading experience.
+        </p>
+    </div>
+</div>
+
+<!-- Blog Content -->
+<div class="container content-wrapper mt-4">
+
+    <!-- Blog Posts -->
+    <div th:each="post : ${posts}" class="post">
+
+        <a th:href="@{'/view/' + ${post.id}}"
+           class="post-title"
+           th:text="${post.title}">
+            Blog Title
+        </a>
+
+        <div class="post-date"
+             th:text="${#temporals.format(post.createdOn, 'dd MMM yyyy')}">
+            Date
+        </div>
+
+        <div class="post-content">
+            <span th:utext="${#strings.abbreviate(post.content, 180)}"></span>
+            <a th:href="@{'/view/' + ${post.id}}" style="font-weight:500;"> Read more</a>
+        </div>
+
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+        <form th:action="@{/search}" method="get">
+            <input type="text"
+                   name="query"
+                   class="form-control"
+                   placeholder="Search articles..."
+                   th:value="${query}">
+        </form>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    © 2026 <a href="#">Inscribe</a> ·  Blogging Platform
+</div>
+
+</body>
+</html>

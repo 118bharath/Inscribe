@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard · Inscribe Blog App</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #242424;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e6e6e6;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 22px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* Page Wrapper */
+        .page-wrapper {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 600;
+        }
+
+        .new-post-btn {
+            background-color: #000;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 25px;
+        }
+
+        .new-post-btn:hover {
+            background-color: #222;
+        }
+
+        /* Search */
+        .search-box {
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 320px;
+            padding: 10px 14px;
+            font-size: 14px;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #000;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+        }
+
+        thead {
+            background-color: #fafafa;
+        }
+
+        th {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #777;
+            padding: 14px;
+            border-bottom: 1px solid #e6e6e6;
+            text-align: left;
+        }
+
+        td {
+            padding: 16px 14px;
+            font-size: 14px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: top;
+        }
+
+        tbody tr:hover {
+            background-color: #fafafa;
+        }
+
+        /* Actions */
+        .actions a {
+            margin-right: 12px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .edit {
+            color: #007bff;
+        }
+
+        .delete {
+            color: #dc3545;
+        }
+
+        .edit:hover,
+        .delete:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">Inscribe Blog App</div>
+    <div>
+        <a th:href="@{/dashboard}">Posts</a>
+        <a th:href="@{/create}">Write</a>
+        <a th:href="@{/comments}">Responses</a>
+        <a th:href="@{/logout}">Logout</a>
+    </div>
+</nav>
+
+<!-- Dashboard -->
+<div class="page-wrapper">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+        <h1 class="dashboard-title">Your stories</h1>
+        <a th:href="@{/create}" class="new-post-btn">New story</a>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+        <form th:action="@{/search}" method="get">
+            <input type="text"
+                   name="query"
+                   placeholder="Search by title..."
+                   th:value="${query}">
+        </form>
+    </div>
+
+    <!-- Posts Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Published</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="post, iterStat : ${posts}">
+                <td th:text="${iterStat.index + 1}">1</td>
+                <td th:text="${post.title}">Post title</td>
+                <td th:text="${post.description}">Short description</td>
+                <td th:text="${#temporals.format(post.createdOn, 'dd MMM yyyy')}">
+                    02 May 2023
+                </td>
+                <td class="actions">
+                    <a th:href="@{/edit/{id}(id=${post.id})}" class="edit">Edit</a>
+                    <a th:href="@{/delete/{id}(id=${post.id})}" class="delete">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

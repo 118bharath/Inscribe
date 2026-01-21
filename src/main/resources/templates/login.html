@@ -2,7 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Login · ExcelR Blog</title>
+    <title>Login · Inscribe Blog App</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -137,7 +137,7 @@
 
 <!-- Navbar -->
 <nav>
-    <div class="logo">ExcelR</div>
+    <div class="logo">Inscribe</div>
     <div>
         <a th:href="@{/dashboard}">Home</a>
         <a th:href="@{/register}">Register</a>
@@ -150,7 +150,7 @@
 
         <h2 class="login-title">Welcome back</h2>
         <p class="login-subtitle">
-            Sign in to continue reading and writing on ExcelR Blog
+            Sign in to continue reading and writing on Inscribe Blog
         </p>
 
         <form th:action="@{/login}" method="post">

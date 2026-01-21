@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register · Inscribe Blog App</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #242424;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e6e6e6;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 22px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* Page Wrapper */
+        .page-wrapper {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Register Card */
+        .register-container {
+            width: 460px;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #e6e6e6;
+            background-color: #ffffff;
+        }
+
+        .register-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .register-subtitle {
+            font-size: 15px;
+            color: #777;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            font-size: 15px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #000;
+        }
+
+        button {
+            margin-top: 30px;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #222;
+        }
+
+        .alert {
+            margin-top: 15px;
+            padding: 10px;
+            font-size: 14px;
+            border-radius: 4px;
+            background-color: #fdecea;
+            color: #d9534f;
+        }
+
+        .link {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .link a {
+            color: #000;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">Inscribe</div>
+    <div>
+        <a th:href="@{/dashboard}">Home</a>
+        <a th:href="@{/login}">Login</a>
+    </div>
+</nav>
+
+<!-- Registration Section -->
+<div class="page-wrapper">
+    <div class="register-container">
+
+        <h2 class="register-title">Create an account</h2>
+        <p class="register-subtitle">
+            Join Inscribe Blog to read, write, and explore meaningful content
+        </p>
+
+        <form th:action="@{/register}" th:object="${user}" method="post">
+
+            <label>First name</label>
+            <input type="text" th:field="*{fname}" required />
+
+            <label>Last name</label>
+            <input type="text" th:field="*{lname}" required />
+
+            <label>Email address</label>
+            <input type="email" th:field="*{email}" required />
+
+            <div th:if="${error}" class="alert" th:text="${error}"></div>
+
+            <label>Password</label>
+            <input type="password" th:field="*{pwd}" required />
+
+            <button type="submit">Create account</button>
+        </form>
+
+        <div class="link">
+            Already have an account?
+            <a th:href="@{/login}">Sign in</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
